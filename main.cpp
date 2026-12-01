@@ -29,7 +29,10 @@ int main() {
 
     printHighScores();
 
-    //std::cout << "Нажмите Enter для выхода...";
+    // Очищаем остаток строки в буфере ввода, если он есть
+    // Не закрываем консоль сразу, чтобы пользователь успел увидеть результат
+    std::cin.clear();
+    std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
     std::cin.get();
     return 0;
 }
