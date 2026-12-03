@@ -4,8 +4,18 @@
 
 #include <iostream>
 
-int main() {
-    const int target_value = randomValue();
+int main(int argc, char** argv) {
+    int random_value = 0;
+    // Check if the user has provided any command-line arguments
+	if (argc == 3 && std::string(argv[1]) == "-max") {
+        // We need to parse the string to the int value
+        const int current_max_value = std::stoi(argv[2]);
+        random_value = randomValue(current_max_value);
+	} else {
+        random_value = randomValue();
+    }
+
+    const int target_value = random_value;
     int current_value = 0;
     int attempts_count = 0;
 	bool not_win = true;

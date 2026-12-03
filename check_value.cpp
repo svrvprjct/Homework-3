@@ -2,7 +2,7 @@
 
 #include <iostream>
 
-bool checkValue(const int& target_value, const int& current_value) {
+bool checkValue(const int target_value, const int current_value) {
 	if (current_value > target_value) {
 		std::cout << "less than " << current_value << std::endl;
 		return false;
